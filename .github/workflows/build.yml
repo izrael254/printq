@@ -3,7 +3,7 @@ name: Build and Auto-Release EXE
 on:
   push:
     tags:
-      - 'v*' # Triggers automatically whenever you create a tag like v1.0.0, v1.0.1, etc.
+      - 'v*'
   workflow_dispatch:
 
 jobs:
