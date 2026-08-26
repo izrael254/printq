@@ -1,13 +1,16 @@
-name: Build Executable
+name: Build and Auto-Release EXE
 
 on:
   push:
-    branches: [ "main", "master" ]
+    tags:
+      - 'v*' # Triggers automatically whenever you create a tag like v1.0.0, v1.0.1, etc.
   workflow_dispatch:
 
 jobs:
-  build:
+  build-and-release:
     runs-on: windows-latest
+    permissions:
+      contents: write
 
     steps:
     - name: Checkout code
@@ -27,8 +30,9 @@ jobs:
       run: |
         pyinstaller --noconsole --onefile PrintManager.py
 
-    - name: Upload EXE Artifact
-      uses: actions/upload-artifact@v4
+    - name: Automatically Publish EXE to GitHub Releases
+      uses: softprops/action-gh-release@v2
       with:
-        name: PrintManager-EXE
-        path: dist/PrintManager.exe
+        files: dist/PrintManager.exe
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
